@@ -14,9 +14,9 @@ Last updated: 2 December 2026
 | 5. Content development | Done | All 110 topics across 5 modules |
 | 6. Website development | Done | Shell, 5 visualisers, C playground, exam centre, glossary, complexity explorer |
 | 7. Testing and QA | Done | 43/43 C programs compiled and run; 122 pages; 0 broken links; visual checks at 1440 px |
-| 8. GitHub repository | **Blocked** | GitHub App lacks `Administration: write`; `POST /user/repos` returns 403 |
-| 9. Deployment | **Blocked** | Waits on the repository |
-| 10. Handover | Pending | |
+| 8. GitHub repository | Done | Published to the existing `dspf-interactive-notes` repository, with the owner's explicit permission to replace its contents |
+| 9. Deployment | Done | GitHub Pages from `main` at `/`, build succeeded, live site verified |
+| 10. Handover | Done | URLs and verification below |
 
 ## Content
 
@@ -42,16 +42,21 @@ site is 43,603 words.
   playground, the examination centre and the complexity explorer. Two defects were found and fixed
   (topic ordering from YAML float parsing; a missing element guard in the sorting visualiser).
 
+## Deployment
+
+- Repository: https://github.com/Niranjan5638/dspf-interactive-notes
+- Live site: https://niranjan5638.github.io/dspf-interactive-notes/
+- GitHub Pages serves `main` at `/`; the built site is committed at the repository root, and the same
+  output is also kept in `dist/` for reference.
+
+Verified live after deployment: the home page (5 modules, 110 topics, 43,603 words, 43 programs), a
+nested topic page (`/topics/4.24-avl-trees.html`, with its embedded program and captured output) and
+the playground page. GitHub Pages reported the build for the final commit as `built`.
+
 ## Outstanding
 
-1. Create the GitHub repository and push (blocked — see below).
-2. Enable GitHub Pages on the `docs/` folder and verify the live URL.
-3. Verify the C playground against the deployed site: the compiler needs a real browser with network
-   access, which the build sandbox does not have.
-
-## Blocker
-
-The GitHub App installed on this account can read and push to existing repositories, but cannot create
-new ones: `POST /user/repos` returns `403 Resource not accessible by integration`. Creating the
-repository needs either the App's permissions widened to include repository administration, or an empty
-repository created by hand. Everything else is ready to push in one command.
+1. The C playground needs a click of **Run** in a real browser to confirm the WebAssembly toolchain
+   downloads and executes; the build sandbox has no browser and cannot reach github.io.
+2. `content/` currently holds the source of every page; the repository root also holds the built output
+   because that is where Pages serves from. If you would rather serve from `docs/`, change the Pages
+   source in the repository settings and delete the duplicated files from the root.

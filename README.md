@@ -66,6 +66,13 @@ Light and dark themes; both defined as token sets at the top of `static/css/site
 No CSS framework, no JavaScript framework, no build step for the front end — the site is plain
 HTML, one stylesheet and one script, so it deploys anywhere static files are served.
 
+## Live site
+
+- **Published:** https://niranjan5638.github.io/dspf-interactive-notes/
+- **Repository:** https://github.com/Niranjan5638/dspf-interactive-notes
+
+The built site is committed at the repository root, because that is the folder GitHub Pages serves.
+
 ## Status
 
 Complete: 110 topics across five modules, 43 compiled and executed C programs, five interactive
