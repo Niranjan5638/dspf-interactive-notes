@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %} · {{ site.code }}</title>
+<meta name="description" content="{% block desc %}{{ site.tagline }}{% endblock %}">
+<link rel="stylesheet" href="{{ root }}static/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f4e5f'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='%23f7f4ee' font-family='Georgia,serif'>DS</text></svg>">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+
+  <a class="brand" href="{{ root }}index.html">
+    <span class="brand-code">{{ site.code }}</span>
+    <span class="brand-name">Data Structure and<br>Programming Fundamentals</span>
+  </a>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search topics, definitions, code…" autocomplete="off"
+           aria-label="Search the course" role="combobox" aria-expanded="false" aria-controls="results">
+    <kbd>/</kbd>
+    <div id="results" class="results" role="listbox" hidden></div>
+  </div>
+
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch theme" title="Switch light / dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+  </button>
+</header>
+
+<div class="shell">
+  <nav id="sidebar" class="sidebar" aria-label="Course navigation">
+    <div class="side-block">
+      <a class="side-link {% if active == 'home' %}is-active{% endif %}" href="{{ root }}index.html">
+        <span class="dot"></span> Course home</a>
+    </div>
+
+    {% for m in modules %}
+    <div class="side-block">
+      <a class="side-module {% if active == 'm' ~ m.number %}is-active{% endif %}"
+         href="{{ root }}modules/module-{{ m.number }}.html">
+        <span class="mod-no">{{ m.number }}</span>
+        <span class="mod-title">{{ m.short }}</span>
+      </a>
+      {% if m.topics %}
+      <ul class="side-topics">
+        {% for t in m.topics %}
+        <li><a href="{{ root }}{{ t.url }}" {% if current and current.slug == t.slug %}class="is-active" aria-current="page"{% endif %}>
+          <span class="tno">{{ t.order }}</span>{{ t.title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="side-pending">In preparation</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="side-block side-tools">
+      <p class="side-group">Tools</p>
+      <a class="side-link {% if active == 'tools' %}is-active{% endif %}" href="{{ root }}visualiser.html">Data structure playground</a>
+      <a class="side-link" href="{{ root }}playground.html">C playground</a>
+      <a class="side-link" href="{{ root }}complexity.html">Complexity explorer</a>
+      <p class="side-group">Revision</p>
+      <a class="side-link" href="{{ root }}exam.html">Examination centre</a>
+      <a class="side-link" href="{{ root }}glossary.html">Glossary</a>
+      <a class="side-link" href="{{ root }}references.html">References</a>
+    </div>
+
+    <div class="side-block">
+      <a class="side-link" href="{{ root }}index.html#progress">Your progress</a>
+    </div>
+  </nav>
+
+  <main id="main" class="main">
+    {% block content %}{% endblock %}
+    <footer class="foot">
+      <p>{{ site.code }} · {{ site.title }}. Notes built from the course files and the three reference
+      books; every C program shown is compiled and run before publication.</p>
+      <p class="foot-small">{{ total_topics }} topics · {{ "{:,}".format(total_words) }} words</p>
+    </footer>
+  </main>
+</div>
+
+<script src="{{ root }}static/js/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

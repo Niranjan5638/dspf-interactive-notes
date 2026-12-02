@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Module {{ module.number }} · {{ module.title }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ root }}index.html">Home</a><span>/</span><span>Module {{ module.number }}</span>
+</nav>
+
+<header class="page-head">
+  <p class="eyebrow">Module {{ module.number }}</p>
+  <h1>{{ module.title }}</h1>
+  <p class="lede">{{ module.blurb }}</p>
+</header>
+
+<div class="module-body">
+  <section class="block tight">
+    <h2 class="block-title">Learning objectives</h2>
+    <ul class="objectives">
+      {% for o in module.objectives %}<li>{{ o }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="block tight">
+    <h2 class="block-title">Topics</h2>
+    {% if module.topics %}
+    <ol class="topic-list">
+      {% for t in module.topics %}
+      <li>
+        <a href="{{ root }}{{ t.url }}">
+          <span class="tno">{{ t.order }}</span>
+          <span class="ttext"><strong>{{ t.title }}</strong><em>{{ t.summary }}</em></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="prose">This module is next in the build order. Its topic list is already fixed in the
+    verified structure; the notes are being written.</p>
+    {% endif %}
+  </section>
+
+  <section class="block tight">
+    <h2 class="block-title">Sources for this module</h2>
+    <ul class="sources">
+      {% for s in module.sources %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

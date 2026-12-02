@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Data structure playground{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{{ root }}index.html">Home</a><span>/</span><span>Playground</span></nav>
+<header class="page-head">
+  <p class="eyebrow">Interactive</p>
+  <h1>Data structure playground</h1>
+  <p class="lede">Five structures you can operate directly. Every widget implements the same algorithm the
+  notes describe; nothing here is a picture of one.</p>
+</header>
+
+<section class="viz" id="viz-stack">
+  <div class="viz-head"><h2>Stack and queue</h2>
+    <div class="seg" role="group" aria-label="Container type">
+      <button type="button" data-mode="stack" class="is-on">Stack (LIFO)</button>
+      <button type="button" data-mode="queue">Queue (FIFO)</button>
+    </div>
+  </div>
+  <div class="viz-controls">
+    <input id="sq-input" type="number" placeholder="value" aria-label="Value to insert">
+    <button class="btn btn-primary" id="sq-push" type="button">Push / enqueue</button>
+    <button class="btn" id="sq-pop" type="button">Pop / dequeue</button>
+    <button class="btn" id="sq-peek" type="button">Peek</button>
+  </div>
+  <div id="sq-canvas" class="sq-canvas"></div>
+  <ul id="sq-log" class="viz-log" aria-live="polite"></ul>
+</section>
+
+<section class="viz" id="viz-sort">
+  <div class="viz-head"><h2>Sorting, step by step</h2>
+    <div class="seg" role="group" aria-label="Sorting algorithm">
+      <button type="button" data-algo="bubble" class="is-on">Bubble</button>
+      <button type="button" data-algo="selection">Selection</button>
+      <button type="button" data-algo="insertion">Insertion</button>
+      <button type="button" data-algo="merge">Merge</button>
+      <button type="button" data-algo="quick">Quick</button>
+    </div>
+  </div>
+  <div id="sort-bars" class="sort-bars" aria-hidden="true"></div>
+  <p id="sort-note" class="viz-note" aria-live="polite"></p>
+  <div class="viz-controls">
+    <button class="btn" id="sort-prev" type="button">◀ Prev</button>
+    <button class="btn btn-primary" id="sort-play" type="button">Play</button>
+    <button class="btn" id="sort-pause" type="button">Pause</button>
+    <button class="btn" id="sort-next" type="button">Next ▶</button>
+    <button class="btn" id="sort-reset" type="button">Reset</button>
+    <button class="btn" id="sort-shuffle" type="button">Shuffle</button>
+    <span id="sort-stat" class="viz-stat"></span>
+  </div>
+</section>
+
+<section class="viz" id="viz-bst">
+  <div class="viz-head"><h2>Binary search tree</h2></div>
+  <div class="viz-controls">
+    <input id="bst-input" type="number" placeholder="key" aria-label="Key">
+    <button class="btn btn-primary" id="bst-insert" type="button">Insert</button>
+    <button class="btn" id="bst-search" type="button">Search</button>
+    <button class="btn" id="bst-delete" type="button">Delete</button>
+    <button class="btn" id="bst-random" type="button">Example</button>
+    <button class="btn" id="bst-clear" type="button">Clear</button>
+  </div>
+  <svg id="bst-svg" class="bst-svg" role="img" aria-label="Binary search tree diagram"></svg>
+  <p id="bst-info" class="viz-note"></p>
+  <ul id="bst-log" class="viz-log" aria-live="polite"></ul>
+</section>
+
+<section class="viz" id="viz-graph">
+  <div class="viz-head"><h2>Graph traversal</h2>
+    <div class="seg" role="group" aria-label="Traversal">
+      <button type="button" data-mode="bfs" class="is-on">BFS</button>
+      <button type="button" data-mode="dfs">DFS</button>
+    </div>
+  </div>
+  <svg id="graph-svg" class="graph-svg" viewBox="0 0 580 280" role="img" aria-label="Graph diagram"></svg>
+  <p class="viz-note">Visit order: <strong id="graph-order">not started</strong></p>
+  <div class="viz-controls">
+    <button class="btn btn-primary" id="graph-next" type="button">Next vertex</button>
+    <button class="btn" id="graph-reset" type="button">Reset</button>
+  </div>
+</section>
+
+<section class="viz" id="viz-hash">
+  <div class="viz-head"><h2>Hash table</h2>
+    <div class="seg" role="group" aria-label="Collision strategy">
+      <button type="button" data-hmode="chaining" class="is-on">Chaining</button>
+      <button type="button" data-hmode="open">Linear probing</button>
+    </div>
+  </div>
+  <div class="viz-controls">
+    <input id="hash-input" type="number" placeholder="key" aria-label="Key">
+    <button class="btn btn-primary" id="hash-insert" type="button">Insert</button>
+    <button class="btn" id="hash-sample" type="button">Sample keys</button>
+    <button class="btn" id="hash-clear" type="button">Clear</button>
+    <span id="hash-load" class="viz-stat"></span>
+  </div>
+  <div id="hash-grid" class="hash-grid"></div>
+  <ul id="hash-log" class="viz-log" aria-live="polite"></ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/js/viz.js" defer></script>{% endblock %}

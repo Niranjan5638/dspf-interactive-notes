@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.5 Pointers and Dereferencing · AI-F-1004</title>
+<meta name="description" content="An address is a value; a pointer is a variable holding one. Everything else follows.">
+<link rel="stylesheet" href="../static/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f4e5f'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='%23f7f4ee' font-family='Georgia,serif'>DS</text></svg>">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+
+  <a class="brand" href="../index.html">
+    <span class="brand-code">AI-F-1004</span>
+    <span class="brand-name">Data Structure and<br>Programming Fundamentals</span>
+  </a>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search topics, definitions, code…" autocomplete="off"
+           aria-label="Search the course" role="combobox" aria-expanded="false" aria-controls="results">
+    <kbd>/</kbd>
+    <div id="results" class="results" role="listbox" hidden></div>
+  </div>
+
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch theme" title="Switch light / dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+  </button>
+</header>
+
+<div class="shell">
+  <nav id="sidebar" class="sidebar" aria-label="Course navigation">
+    <div class="side-block">
+      <a class="side-link " href="../index.html">
+        <span class="dot"></span> Course home</a>
+    </div>
+
+    
+    <div class="side-block">
+      <a class="side-module "
+         href="../modules/module-1.html">
+        <span class="mod-no">1</span>
+        <span class="mod-title">Programming Fundamentals</span>
+      </a>
+      
+      <ul class="side-topics">
+        
+        <li><a href="../topics/1.1-data-problems-and-algorithms.html" >
+          <span class="tno">1.1</span>Data, Problems and Algorithms</a></li>
+        
+        <li><a href="../topics/1.2-variables-values-and-names.html" >
+          <span class="tno">1.2</span>Variables, Values and Names</a></li>
+        
+        <li><a href="../topics/1.3-data-types-and-memory.html" >
+          <span class="tno">1.3</span>Data Types and Memory</a></li>
+        
+        <li><a href="../topics/1.4-input-and-output.html" >
+          <span class="tno">1.4</span>Input and Output</a></li>
+        
+        <li><a href="../topics/1.5-operators-and-expressions.html" >
+          <span class="tno">1.5</span>Operators and Expressions</a></li>
+        
+        <li><a href="../topics/1.6-expressions-versus-statements.html" >
+          <span class="tno">1.6</span>Expressions versus Statements</a></li>
+        
+        <li><a href="../topics/1.7-errors-and-naming.html" >
+          <span class="tno">1.7</span>Errors, Debugging and Naming</a></li>
+        
+        <li><a href="../topics/1.8-conditional-control-structures.html" >
+          <span class="tno">1.8</span>Conditional Control Structures</a></li>
+        
+        <li><a href="../topics/1.9-loops-and-invariants.html" >
+          <span class="tno">1.9</span>Loops and Loop Invariants</a></li>
+        
+        <li><a href="../topics/1.10-arrays-storage-and-indexing.html" >
+          <span class="tno">1.10</span>Arrays: Storage and Indexing</a></li>
+        
+        <li><a href="../topics/1.11-insertion-and-deletion.html" >
+          <span class="tno">1.11</span>Insertion and Deletion in Arrays</a></li>
+        
+        <li><a href="../topics/1.12-two-dimensional-arrays.html" >
+          <span class="tno">1.12</span>Two-Dimensional Arrays</a></li>
+        
+        <li><a href="../topics/1.13-strings.html" >
+          <span class="tno">1.13</span>Strings</a></li>
+        
+        <li><a href="../topics/1.14-dynamic-arrays.html" >
+          <span class="tno">1.14</span>Dynamic Arrays</a></li>
+        
+        <li><a href="../topics/1.15-searching-an-array.html" >
+          <span class="tno">1.15</span>Searching an Array</a></li>
+        
+      </ul>
+      
+    </div>
+    
+    <div class="side-block">
+      <a class="side-module is-active"
+         href="../modules/module-2.html">
+        <span class="mod-no">2</span>
+        <span class="mod-title">Structures and Pointers</span>
+      </a>
+      
+      <ul class="side-topics">
+        
+        <li><a href="../topics/2.1-procedures-and-functions.html" >
+          <span class="tno">2.1</span>Procedures and Functions</a></li>
+        
+        <li><a href="../topics/2.2-declaration-definition-calls.html" >
+          <span class="tno">2.2</span>Declaration, Definition and Calls</a></li>
+        
+        <li><a href="../topics/2.3-formal-and-actual-parameters.html" >
+          <span class="tno">2.3</span>Formal and Actual Parameters</a></li>
+        
+        <li><a href="../topics/2.4-arrays-as-parameters.html" >
+          <span class="tno">2.4</span>Arrays as Parameters</a></li>
+        
+        <li><a href="../topics/2.5-pointers-and-dereferencing.html" class="is-active" aria-current="page">
+          <span class="tno">2.5</span>Pointers and Dereferencing</a></li>
+        
+        <li><a href="../topics/2.6-structures.html" >
+          <span class="tno">2.6</span>Structures</a></li>
+        
+        <li><a href="../topics/2.7-unions-and-enumerations.html" >
+          <span class="tno">2.7</span>Unions and Enumerations</a></li>
+        
+        <li><a href="../topics/2.8-dynamic-memory.html" >
+          <span class="tno">2.8</span>Dynamic Memory Allocation</a></li>
+        
+        <li><a href="../topics/2.9-recursion.html" >
+          <span class="tno">2.9</span>Recursion</a></li>
+        
+        <li><a href="../topics/2.10-memory-layout.html" >
+          <span class="tno">2.10</span>Memory Layout of a Program</a></li>
+        
+        <li><a href="../topics/2.11-arguments-to-main.html" >
+          <span class="tno">2.11</span>Arguments to main</a></li>
+        
+        <li><a href="../topics/2.12-compilation-and-linking.html" >
+          <span class="tno">2.12</span>Compilation and Linking</a></li>
+        
+        <li><a href="../topics/2.13-basic-concepts-of-oop.html" >
+          <span class="tno">2.13</span>Basic Concepts of Object-Oriented Programming</a></li>
+        
+      </ul>
+      
+    </div>
+    
+    <div class="side-block">
+      <a class="side-module "
+         href="../modules/module-3.html">
+        <span class="mod-no">3</span>
+        <span class="mod-title">Algorithms, Stacks and Queues</span>
+      </a>
+      
+      <ul class="side-topics">
+        
+        <li><a href="../topics/3.1-what-is-an-algorithm.html" >
+          <span class="tno">3.1</span>What is an Algorithm</a></li>
+        
+        <li><a href="../topics/3.2-running-time-and-input-size.html" >
+          <span class="tno">3.2</span>Running Time and Input Size</a></li>
+        
+        <li><a href="../topics/3.3-asymptotic-behaviour.html" >
+          <span class="tno">3.3</span>Asymptotic Behaviour</a></li>
+        
+        <li><a href="../topics/3.4-big-o-theta-omega.html" >
+          <span class="tno">3.4</span>Big-O, Theta and Omega</a></li>
+        
+        <li><a href="../topics/3.5-complexity-classes.html" >
+          <span class="tno">3.5</span>Complexity Classes and Growth</a></li>
+        
+        <li><a href="../topics/3.6-complexity-of-algorithm-versus-problem.html" >
+          <span class="tno">3.6</span>Complexity of an Algorithm versus a Problem</a></li>
+        
+        <li><a href="../topics/3.7-space-complexity.html" >
+          <span class="tno">3.7</span>Space Complexity</a></li>
+        
+        <li><a href="../topics/3.8-stack-adt.html" >
+          <span class="tno">3.8</span>Stack ADT</a></li>
+        
+        <li><a href="../topics/3.9-array-based-stack.html" >
+          <span class="tno">3.9</span>Array-Based Stack</a></li>
+        
+        <li><a href="../topics/3.10-stack-growth-and-amortised-cost.html" >
+          <span class="tno">3.10</span>Stack Growth and Amortised Cost</a></li>
+        
+        <li><a href="../topics/3.11-applications-of-stacks.html" >
+          <span class="tno">3.11</span>Applications of Stacks</a></li>
+        
+        <li><a href="../topics/3.12-queue-adt.html" >
+          <span class="tno">3.12</span>Queue ADT</a></li>
+        
+        <li><a href="../topics/3.13-circular-array-queue.html" >
+          <span class="tno">3.13</span>Circular Array Queue</a></li>
+        
+        <li><a href="../topics/3.14-linked-lists.html" >
+          <span class="tno">3.14</span>Linked Lists</a></li>
+        
+        <li><a href="../topics/3.15-circular-linked-lists.html" >
+          <span class="tno">3.15</span>Circular Linked Lists</a></li>
+        
+        <li><a href="../topics/3.16-doubly-linked-lists-and-deque.html" >
+          <span class="tno">3.16</span>Doubly Linked Lists and Deque</a></li>
+        
+        <li><a href="../topics/3.17-priority-queue-adt.html" >
+          <span class="tno">3.17</span>Priority Queue ADT</a></li>
+        
+        <li><a href="../topics/3.18-multiple-stacks.html" >
+          <span class="tno">3.18</span>Multiple Stacks and Multiple-Stack Queues</a></li>
+        
+      </ul>
+      
+    </div>
+    
+    <div class="side-block">
+      <a class="side-module "
+         href="../modules/module-4.html">
+        <span class="mod-no">4</span>
+        <span class="mod-title">Dictionaries, Trees and Heaps</span>
+      </a>
+      
+      <ul class="side-topics">
+        
+        <li><a href="../topics/4.1-dictionary-adt.html" >
+          <span class="tno">4.1</span>The Dictionary ADT</a></li>
+        
+        <li><a href="../topics/4.2-implementation-choices.html" >
+          <span class="tno">4.2</span>Implementation Choices and Their Costs</a></li>
+        
+        <li><a href="../topics/4.3-direct-addressing.html" >
+          <span class="tno">4.3</span>Direct Addressing</a></li>
+        
+        <li><a href="../topics/4.4-hash-tables-and-chaining.html" >
+          <span class="tno">4.4</span>Hash Tables and Chaining</a></li>
+        
+        <li><a href="../topics/4.5-analysis-of-hashing.html" >
+          <span class="tno">4.5</span>Analysis of Hashing</a></li>
+        
+        <li><a href="../topics/4.6-hash-function-design.html" >
+          <span class="tno">4.6</span>Designing Hash Functions</a></li>
+        
+        <li><a href="../topics/4.7-compression-methods.html" >
+          <span class="tno">4.7</span>Compression Methods</a></li>
+        
+        <li><a href="../topics/4.8-open-addressing.html" >
+          <span class="tno">4.8</span>Open Addressing</a></li>
+        
+        <li><a href="../topics/4.9-quadratic-probing-and-double-hashing.html" >
+          <span class="tno">4.9</span>Quadratic Probing and Double Hashing</a></li>
+        
+        <li><a href="../topics/4.10-perfect-hashing.html" >
+          <span class="tno">4.10</span>Perfect Hashing</a></li>
+        
+        <li><a href="../topics/4.11-trees.html" >
+          <span class="tno">4.11</span>Trees</a></li>
+        
+        <li><a href="../topics/4.12-level-depth-and-height.html" >
+          <span class="tno">4.12</span>Level, Depth and Height</a></li>
+        
+        <li><a href="../topics/4.13-why-trees.html" >
+          <span class="tno">4.13</span>Why Trees</a></li>
+        
+        <li><a href="../topics/4.14-binary-trees.html" >
+          <span class="tno">4.14</span>Binary Trees</a></li>
+        
+        <li><a href="../topics/4.15-complete-binary-trees.html" >
+          <span class="tno">4.15</span>Complete and Perfect Binary Trees</a></li>
+        
+        <li><a href="../topics/4.16-tree-representations.html" >
+          <span class="tno">4.16</span>Representing a Tree in Memory</a></li>
+        
+        <li><a href="../topics/4.17-tree-walks.html" >
+          <span class="tno">4.17</span>Tree Walks</a></li>
+        
+        <li><a href="../topics/4.18-lca-reconstruction-diameter.html" >
+          <span class="tno">4.18</span>LCA, Reconstruction and Diameter</a></li>
+        
+        <li><a href="../topics/4.19-bst-definition.html" >
+          <span class="tno">4.19</span>Binary Search Trees</a></li>
+        
+        <li><a href="../topics/4.20-bst-search-and-insert.html" >
+          <span class="tno">4.20</span>BST Search and Insertion</a></li>
+        
+        <li><a href="../topics/4.21-bst-minimum-successor.html" >
+          <span class="tno">4.21</span>Minimum, Maximum, Successor and Predecessor</a></li>
+        
+        <li><a href="../topics/4.22-bst-deletion.html" >
+          <span class="tno">4.22</span>BST Deletion</a></li>
+        
+        <li><a href="../topics/4.23-average-depth-of-a-bst.html" >
+          <span class="tno">4.23</span>Average Depth of a Randomly Built BST</a></li>
+        
+        <li><a href="../topics/4.24-avl-trees.html" >
+          <span class="tno">4.24</span>AVL Trees</a></li>
+        
+        <li><a href="../topics/4.25-avl-rotations.html" >
+          <span class="tno">4.25</span>AVL Rotations</a></li>
+        
+        <li><a href="../topics/4.26-avl-deletion.html" >
+          <span class="tno">4.26</span>Deletion in an AVL Tree</a></li>
+        
+        <li><a href="../topics/4.27-heaps.html" >
+          <span class="tno">4.27</span>Heaps</a></li>
+        
+        <li><a href="../topics/4.28-heap-storage.html" >
+          <span class="tno">4.28</span>Heap Storage and Index Arithmetic</a></li>
+        
+        <li><a href="../topics/4.29-heap-operations.html" >
+          <span class="tno">4.29</span>Insert, Heapify and Delete-Max</a></li>
+        
+        <li><a href="../topics/4.30-build-heap.html" >
+          <span class="tno">4.30</span>Building a Heap in O(n)</a></li>
+        
+        <li><a href="../topics/4.31-heapsort.html" >
+          <span class="tno">4.31</span>Heap Sort</a></li>
+        
+        <li><a href="../topics/4.32-tree-variants.html" >
+          <span class="tno">4.32</span>Tree Variants: A Survey</a></li>
+        
+      </ul>
+      
+    </div>
+    
+    <div class="side-block">
+      <a class="side-module "
+         href="../modules/module-5.html">
+        <span class="mod-no">5</span>
+        <span class="mod-title">Graphs, Sorting and Hashing</span>
+      </a>
+      
+      <ul class="side-topics">
+        
+        <li><a href="../topics/5.1-graph-definitions.html" >
+          <span class="tno">5.1</span>Graph Definitions</a></li>
+        
+        <li><a href="../topics/5.2-graph-terminology.html" >
+          <span class="tno">5.2</span>Graph Terminology</a></li>
+        
+        <li><a href="../topics/5.3-trees-as-graphs.html" >
+          <span class="tno">5.3</span>Trees as Graphs, and Spanning Trees</a></li>
+        
+        <li><a href="../topics/5.4-directed-graphs-and-scc.html" >
+          <span class="tno">5.4</span>Directed Graphs, SCCs and DAGs</a></li>
+        
+        <li><a href="../topics/5.5-graph-representations.html" >
+          <span class="tno">5.5</span>Graph Representations</a></li>
+        
+        <li><a href="../topics/5.6-breadth-first-search.html" >
+          <span class="tno">5.6</span>Breadth-First Search</a></li>
+        
+        <li><a href="../topics/5.7-bfs-analysis.html" >
+          <span class="tno">5.7</span>Analysis of BFS</a></li>
+        
+        <li><a href="../topics/5.8-components-and-bipartiteness.html" >
+          <span class="tno">5.8</span>Connected Components and Bipartiteness</a></li>
+        
+        <li><a href="../topics/5.9-union-find.html" >
+          <span class="tno">5.9</span>Union-Find (Disjoint Sets)</a></li>
+        
+        <li><a href="../topics/5.10-depth-first-search.html" >
+          <span class="tno">5.10</span>Depth-First Search</a></li>
+        
+        <li><a href="../topics/5.11-dfs-edge-types.html" >
+          <span class="tno">5.11</span>The DFS Tree and Edge Types</a></li>
+        
+        <li><a href="../topics/5.12-cycles-and-2-edge-connectivity.html" >
+          <span class="tno">5.12</span>Cycle Detection and 2-Edge Connectivity</a></li>
+        
+        <li><a href="../topics/5.13-dfs-on-directed-graphs.html" >
+          <span class="tno">5.13</span>DFS on Directed Graphs</a></li>
+        
+        <li><a href="../topics/5.14-topological-sort.html" >
+          <span class="tno">5.14</span>Topological Sort</a></li>
+        
+        <li><a href="../topics/5.15-kosaraju-scc.html" >
+          <span class="tno">5.15</span>Strongly Connected Components (Kosaraju)</a></li>
+        
+        <li><a href="../topics/5.16-mst-and-cut-property.html" >
+          <span class="tno">5.16</span>Minimum Spanning Trees and the Cut Property</a></li>
+        
+        <li><a href="../topics/5.17-kruskal.html" >
+          <span class="tno">5.17</span>Kruskal&#39;s Algorithm</a></li>
+        
+        <li><a href="../topics/5.18-prim.html" >
+          <span class="tno">5.18</span>Prim&#39;s Algorithm</a></li>
+        
+        <li><a href="../topics/5.19-boruvka.html" >
+          <span class="tno">5.19</span>Boruvka&#39;s Algorithm</a></li>
+        
+        <li><a href="../topics/5.20-shortest-paths.html" >
+          <span class="tno">5.20</span>Shortest Paths: The Problem</a></li>
+        
+        <li><a href="../topics/5.21-dijkstra.html" >
+          <span class="tno">5.21</span>Dijkstra&#39;s Algorithm</a></li>
+        
+        <li><a href="../topics/5.22-negative-edges.html" >
+          <span class="tno">5.22</span>Negative Edges and Why Dijkstra Fails</a></li>
+        
+        <li><a href="../topics/5.23-bellman-ford-floyd-warshall.html" >
+          <span class="tno">5.23</span>Bellman-Ford, Floyd-Warshall and Dynamic Programming</a></li>
+        
+        <li><a href="../topics/5.24-linear-search.html" >
+          <span class="tno">5.24</span>Linear Search</a></li>
+        
+        <li><a href="../topics/5.25-binary-search.html" >
+          <span class="tno">5.25</span>Binary Search</a></li>
+        
+        <li><a href="../topics/5.26-sorting-vocabulary.html" >
+          <span class="tno">5.26</span>Sorting: Vocabulary and Properties</a></li>
+        
+        <li><a href="../topics/5.27-elementary-sorts.html" >
+          <span class="tno">5.27</span>Bubble, Selection and Insertion Sort</a></li>
+        
+        <li><a href="../topics/5.28-merge-sort.html" >
+          <span class="tno">5.28</span>Merge Sort</a></li>
+        
+        <li><a href="../topics/5.29-quick-sort.html" >
+          <span class="tno">5.29</span>Quick Sort</a></li>
+        
+        <li><a href="../topics/5.30-lower-bound.html" >
+          <span class="tno">5.30</span>The Lower Bound for Comparison Sorting</a></li>
+        
+        <li><a href="../topics/5.31-bucket-and-radix-sort.html" >
+          <span class="tno">5.31</span>Bucket and Radix Sort</a></li>
+        
+        <li><a href="../topics/5.32-hashing-revisited.html" >
+          <span class="tno">5.32</span>Hashing: Consolidated Summary</a></li>
+        
+      </ul>
+      
+    </div>
+    
+
+    <div class="side-block side-tools">
+      <p class="side-group">Tools</p>
+      <a class="side-link " href="../visualiser.html">Data structure playground</a>
+      <a class="side-link" href="../playground.html">C playground</a>
+      <a class="side-link" href="../complexity.html">Complexity explorer</a>
+      <p class="side-group">Revision</p>
+      <a class="side-link" href="../exam.html">Examination centre</a>
+      <a class="side-link" href="../glossary.html">Glossary</a>
+      <a class="side-link" href="../references.html">References</a>
+    </div>
+
+    <div class="side-block">
+      <a class="side-link" href="../index.html#progress">Your progress</a>
+    </div>
+  </nav>
+
+  <main id="main" class="main">
+    
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Home</a><span>/</span>
+  <a href="../modules/module-2.html">Module 2</a><span>/</span>
+  <span>2.5</span>
+</nav>
+
+<article class="topic" data-slug="2.5-pointers-and-dereferencing">
+  <header class="page-head">
+    <p class="eyebrow">Module 2 · Topic 2.5</p>
+    <h1>Pointers and Dereferencing</h1>
+    <p class="lede">An address is a value; a pointer is a variable holding one. Everything else follows.</p>
+    <p class="topic-meta">
+      <span>366 words</span>
+      <span>Sources: Balagurusamy §2.9 (p. 61); Cormen §10.3 (pp. 241–246)</span>
+    </p>
+  </header>
+
+  <div class="topic-layout">
+    <div class="topic-body">
+      <h2 id="definition">Definition</h2>
+<div class="callout callout-definition"><div class="callout-head"><span class="callout-label">Definition</span></div><div class="callout-body"><p>A <strong>pointer</strong> is a variable whose value is the address of another object. Its type records what kind
+of object lives at that address.</p>
+<p><code>&amp;x</code> yields the address of <code>x</code>. <code>*p</code> <strong>dereferences</strong> <code>p</code>: it denotes the object at the address <code>p</code>
+holds. <code>NULL</code> is a pointer value guaranteed to point at no object.</p></div></div>
+<h2 id="why-the-concept-is-required">Why the concept is required</h2>
+<p>Pointers are how C implements every structure that is not an array: linked lists, trees, graphs, hash
+chains. They are also how a function returns more than one value, how dynamic memory is used at all, and
+why C is fast. Every remaining module of this course depends on reading pointer code fluently.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Three facts carry most of the weight.</p>
+<p><strong>A pointer has a type.</strong> <code>int *p</code> means "address of an <code>int</code>". The type decides how many bytes <code>*p</code>
+reads and how far <code>p + 1</code> moves.</p>
+<p><strong>Dereferencing reads or writes through the address.</strong> <code>*p = 5</code> stores 5 in the object <code>p</code> points at;
+it does not change <code>p</code>.</p>
+<p><strong>A pointer can point at nothing.</strong> <code>NULL</code> is that value, and dereferencing it is undefined behaviour —
+usually a crash, sometimes worse.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p</code></td>
+<td>the address</td>
+</tr>
+<tr>
+<td><code>*p</code></td>
+<td>the object at that address</td>
+</tr>
+<tr>
+<td><code>&amp;x</code></td>
+<td>the address of <code>x</code></td>
+</tr>
+<tr>
+<td><code>&amp;*p</code></td>
+<td><code>p</code>, unchanged</td>
+</tr>
+<tr>
+<td><code>*&amp;x</code></td>
+<td><code>x</code>, unchanged</td>
+</tr>
+<tr>
+<td><code>p-&gt;field</code></td>
+<td><code>(*p).field</code></td>
+</tr>
+</tbody>
+</table>
+<figure class="program" id="prog-02-pointers-c">
+  <figcaption>
+    <span class="prog-name">02-pointers.c</span>
+    <span class="badge badge-verified" title="Compiled with gcc-compatible C17, -Wall -Wextra -pedantic, and run">compiled &amp; run</span>
+    <button class="copy" type="button" data-copy="prog-02-pointers-c">Copy</button>
+  </figcaption>
+  <pre class="code"><code class="language-c"><span class="cm">/* 2.5  A pointer holds an address; * reads through it, &amp; takes one. */</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">;</span><span class="w">      </span><span class="cm">/* p holds the address of value */</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"value        = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"*p           = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"p == &amp;value  : %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"yes"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"no"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* write through the pointer */</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"value now    = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="n">pp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="p">;</span><span class="w">            </span><span class="cm">/* a pointer to a pointer */</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"**pp         = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">**</span><span class="n">pp</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">nullPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span><span class="w">      </span><span class="cm">/* a null pointer points at nothing */</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"nullPtr is null: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">nullPtr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"yes"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"no"</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/* Dereferencing nullPtr here would be undefined behaviour. */</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+  
+  <div class="runline"><span class="runlabel">output</span></div>
+  <pre class="code output">value        = 42
+*p           = 42
+p == &amp;value  : yes
+value now    = 99
+**pp         = 99
+nullPtr is null: yes</pre>
+</figure>
+<h2 id="dry-run">Dry run</h2>
+<p>With <code>int value = 42; int *p = &amp;value;</code> and <code>value</code> at address 0x1000:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Value</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>42</td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>&amp;value</code></td>
+<td>0x1000</td>
+<td><code>int *</code></td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>0x1000</td>
+<td><code>int *</code></td>
+</tr>
+<tr>
+<td><code>*p</code></td>
+<td>42</td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>&amp;p</code></td>
+<td>0x2000 (say)</td>
+<td><code>int **</code></td>
+</tr>
+</tbody>
+</table>
+<p>After <code>*p = 99</code>, <code>value</code> is 99, because both names denote the same storage.</p>
+<h2 id="common-errors-and-misconceptions">Common errors and misconceptions</h2>
+<ul>
+<li><strong>Uninitialised pointers.</strong> <code>int *p; *p = 5;</code> writes to an arbitrary address. Initialise to <code>NULL</code> or
+  to a real object.</li>
+<li><strong>Dangling pointers.</strong> A pointer to a local variable, or to freed memory, is still a number; using it
+  is undefined behaviour and often silent.</li>
+<li><strong>Confusing <code>*p++</code> with <code>(*p)++</code>.</strong> The first advances the pointer; the second increments the value.</li>
+<li><strong>Assuming pointers and arrays are the same.</strong> An array name is not assignable; a pointer is.</li>
+</ul>
+<div class="callout callout-exam"><div class="callout-head"><span class="callout-label">Examination point</span></div><div class="callout-body"><p>"Differentiate between a pointer and an array" and "What is a dangling pointer?" are both standard
+2-mark questions.</p></div></div>
+<h2 id="practice">Practice</h2>
+<p><strong>Short answer.</strong> Given <code>int a[5]; int *p = a;</code>, what are <code>p</code>, <code>*p</code>, <code>p + 1</code> and <code>*(p + 1)</code>?</p>
+<p><strong>Dry run.</strong> Trace <code>int x = 3, y = 4; int *p = &amp;x; *p = y; p = &amp;y; *p = 9;</code> and give the final values.</p>
+
+      <div class="study-bar">
+        <button class="btn btn-primary" type="button" id="mark-studied" data-slug="2.5-pointers-and-dereferencing"
+                data-title="Pointers and Dereferencing" data-url="topics/2.5-pointers-and-dereferencing.html">Mark as studied</button>
+        <span id="mark-state" class="muted"></span>
+      </div>
+
+      <nav class="pager" aria-label="Topic navigation">
+        <a class="pager-prev" href="../topics/2.4-arrays-as-parameters.html">
+          <span>Previous</span><strong>2.4 Arrays as Parameters</strong></a>
+        <a class="pager-next" href="../topics/2.6-structures.html">
+          <span>Next</span><strong>2.6 Structures</strong></a>
+      </nav>
+    </div>
+
+    
+    <aside class="topic-toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        <li><a href="#definition">Definition</a></li><li><a href="#why-the-concept-is-required">Why the concept is required</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#dry-run">Dry run</a></li><li><a href="#common-errors-and-misconceptions">Common errors and misconceptions</a></li><li><a href="#practice">Practice</a></li>
+      </ul>
+    </aside>
+    
+  </div>
+</article>
+
+    <footer class="foot">
+      <p>AI-F-1004 · Data Structure and Programming Fundamentals. Notes built from the course files and the three reference
+      books; every C program shown is compiled and run before publication.</p>
+      <p class="foot-small">110 topics · 43,603 words</p>
+    </footer>
+  </main>
+</div>
+
+<script src="../static/js/site.js" defer></script>
+
+</body>
+</html>

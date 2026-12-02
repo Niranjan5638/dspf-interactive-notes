@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Course home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">{{ site.code }} · Course platform</p>
+  <h1>{{ site.title }}</h1>
+  <p class="lede">Five modules, from the first variable to shortest paths. Every definition is stated,
+  every algorithm is implemented in C and run, and every diagram is drawn from the algorithm it explains.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ root }}modules/module-1.html">Start with Module 1</a>
+    <a class="btn" href="#modules">See all modules</a>
+  </div>
+  <dl class="hero-stats">
+    <div><dt>Modules</dt><dd>{{ modules|length }}</dd></div>
+    <div><dt>Topics</dt><dd>{{ total_topics }}</dd></div>
+    <div><dt>Words of notes</dt><dd>{{ "{:,}".format(total_words) }}</dd></div>
+    <div><dt>C programs</dt><dd>{{ prog_count }}</dd></div>
+  </dl>
+</section>
+
+<section class="block">
+  <h2 class="block-title">What this course is for</h2>
+  <p class="prose">The course answers one question: how should data be arranged so that the operations
+  a program needs become cheap? An array answers it one way, a hash table another, a balanced search
+  tree a third. Each module takes a family of answers, states its cost precisely, implements it in C,
+  and shows where it fails.</p>
+  <div class="cards">
+    <article class="card"><h3>Learn the concept</h3><p>Definition, terminology, worked example and the
+    reason the structure exists, written to be read without a second textbook.</p></article>
+    <article class="card"><h3>Read the C</h3><p>Every program is complete, commented and compiled with
+    warnings enabled; the output shown is the output it produced.</p></article>
+    <article class="card"><h3>Argue the cost</h3><p>Time and space complexity derived, not asserted,
+    with the assumptions behind each bound stated.</p></article>
+    <article class="card"><h3>Prepare for the paper</h3><p>Definitions, dry runs, short and long
+    answers, and the past questions that appear in the course files.</p></article>
+  </div>
+</section>
+
+<section class="block" id="modules">
+  <h2 class="block-title">Modules</h2>
+  <div class="module-grid">
+    {% for m in modules %}
+    <a class="module-card" href="{{ root }}modules/module-{{ m.number }}.html">
+      <span class="module-no">Module {{ m.number }}</span>
+      <h3>{{ m.title }}</h3>
+      <p>{{ m.blurb }}</p>
+      <span class="module-meta">{% if m.count %}{{ m.count }} topics · {{ "{:,}".format(m.words) }} words{% else %}In preparation{% endif %}</span>
+      <span class="module-bar"><span style="width:{{ [100, (m.count * 100 / 20)|round|int]|min }}%"></span></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="progress">
+  <h2 class="block-title">Your progress</h2>
+  <p class="prose">Mark a topic as studied at the bottom of its page. Progress is stored in this
+  browser only — no account, no server.</p>
+  <div id="progress-panel" class="progress-panel" data-total="{{ total_topics }}">
+    <div class="progress-line"><span id="progress-text">Nothing marked yet.</span></div>
+    <div class="progress-track"><span id="progress-fill"></span></div>
+    <h3 class="resume-title">Pick up where you left off</h3>
+    <ul id="recent" class="recent"><li class="muted">Your recently studied topics will appear here.</li></ul>
+  </div>
+</section>
+{% endblock %}

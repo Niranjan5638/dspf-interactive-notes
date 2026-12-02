@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}C playground{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{{ root }}index.html">Home</a><span>/</span><span>C playground</span></nav>
+<header class="page-head">
+  <p class="eyebrow">Interactive</p>
+  <h1>C playground</h1>
+  <p class="lede">A real C compiler, running inside your browser. Edit the program, press Run, and read the
+  output — nothing is sent to a server and nothing is simulated.</p>
+</header>
+
+<div class="pg">
+  <div class="pg-pane">
+    <div class="pg-bar"><span class="prog-name">main.c</span>
+      <button class="copy" id="pg-reset" type="button">Reset</button></div>
+    <textarea id="pg-code" class="pg-code" spellcheck="false" aria-label="C source code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* A stack of integers, to try the compiler on something real. */
+typedef struct { int *items; int top; int cap; } Stack;
+
+static int push(Stack *s, int v)
+{
+    if (s-&gt;top == s-&gt;cap) return 0;      /* overflow */
+    s-&gt;items[s-&gt;top++] = v;
+    return 1;
+}
+
+static int pop(Stack *s, int *out)
+{
+    if (s-&gt;top == 0) return 0;           /* underflow */
+    *out = s-&gt;items[--s-&gt;top];
+    return 1;
+}
+
+int main(void)
+{
+    Stack s = { malloc(4 * sizeof(int)), 0, 4 };
+    if (s.items == NULL) return 1;
+
+    for (int i = 1; i &lt;= 4; i++)
+        printf("push %d -&gt; %s\n", i, push(&amp;s, i) ? "ok" : "overflow");
+
+    int v;
+    while (pop(&amp;s, &amp;v)) printf("pop %d\n", v);
+    printf("empty: %s\n", pop(&amp;s, &amp;v) ? "no" : "yes");
+
+    free(s.items);
+    return 0;
+}</textarea>
+    <div class="pg-bar"><span class="runlabel">stdin</span></div>
+    <textarea id="pg-stdin" class="pg-stdin" spellcheck="false" aria-label="Standard input"
+              placeholder="Input for scanf, given all at once"></textarea>
+    <div class="viz-controls">
+      <button class="btn btn-primary" id="pg-run" type="button">Run (Ctrl+Enter)</button>
+      <button class="btn" id="pg-stop" type="button" disabled>Stop</button>
+      <span id="pg-status" class="pg-status">ready</span>
+    </div>
+  </div>
+  <div class="pg-pane">
+    <div class="pg-bar"><span class="prog-name">output</span></div>
+    <pre id="pg-out" class="pg-out" aria-live="polite"></pre>
+  </div>
+</div>
+
+<div class="callout callout-note">
+  <div class="callout-head"><span class="callout-label">How this works, and what it cannot do</span></div>
+  <div class="callout-body">
+    <p>The page starts a Web Worker that runs <strong>Clang 21 and LLD compiled to WebAssembly</strong>. Your
+    source is compiled to <code>wasm32-wasi</code> and executed there. The toolchain is about 23 MB and is
+    downloaded on the first run, then cached by the browser.</p>
+    <p>Limits, stated plainly: there is <strong>no file system</strong>, so <code>fopen</code> fails; there is no
+    network and no threading; only one translation unit is compiled, so a program split across files will not
+    build here; and standard input is supplied in one piece rather than interactively. Execution is stopped
+    after five seconds. If the compiler cannot start — no network on a first visit, or a browser without
+    module workers — the panel says so rather than pretending to run.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/js/playground.js" defer></script>{% endblock %}

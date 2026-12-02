@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Examination centre{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{{ root }}index.html">Home</a><span>/</span><span>Examination centre</span></nav>
+<header class="page-head">
+  <p class="eyebrow">Revision</p>
+  <h1>Examination centre</h1>
+  <p class="lede">{{ exam.short|length + exam.long|length + exam.programming|length + exam.dryrun|length + exam.mcq|length }}
+  questions with model answers. The past questions in the last section are the ones tagged with an examination
+  and year in the course files; everything else here is generated practice.</p>
+</header>
+
+<section class="block tight">
+  <h2 class="block-title">Short answers · 2 to 3 marks</h2>
+  <div class="qa">
+    {% for q in exam.short %}
+    <details class="qa-item"><summary>{{ q.q }}</summary><div class="qa-a">{{ q.a }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block tight">
+  <h2 class="block-title">Long answers · 5 to 8 marks</h2>
+  <div class="qa">
+    {% for q in exam.long %}
+    <details class="qa-item"><summary>{{ q.q }}</summary><div class="qa-a">{{ q.a }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block tight">
+  <h2 class="block-title">Programming questions</h2>
+  <div class="qa">
+    {% for q in exam.programming %}
+    <details class="qa-item"><summary>{{ q.q }}</summary><div class="qa-a">{{ q.a }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block tight">
+  <h2 class="block-title">Dry runs</h2>
+  <div class="qa">
+    {% for q in exam.dryrun %}
+    <details class="qa-item"><summary>{{ q.q }}</summary><div class="qa-a">{{ q.a }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block tight">
+  <h2 class="block-title">Multiple choice · 20 questions</h2>
+  <p class="prose">Choose an answer to reveal the explanation.</p>
+  <div class="quiz">
+    {% for q in exam.mcq %}
+    <div class="quiz-item" data-answer="{{ q.a }}">
+      <p class="quiz-q"><span class="quiz-no">{{ loop.index }}.</span> {{ q.q }}</p>
+      <div class="quiz-opts">
+        {% for o in q.o %}
+        <button type="button" class="quiz-opt" data-i="{{ loop.index0 }}">{{ "ABCD"[loop.index0] }}. {{ o }}</button>
+        {% endfor %}
+      </div>
+      <p class="quiz-exp" hidden>{{ q.e }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block tight">
+  <h2 class="block-title">Verified previous-year questions</h2>
+  <p class="prose">These {{ exam.past|length }} exercises carry an examination and year in the course files, so
+  they are genuine past questions. They are listed here as they appear in the material.</p>
+  <table class="past-table">
+    <thead><tr><th>Examination</th><th>Question</th></tr></thead>
+    <tbody>
+      {% for p in exam.past %}<tr><td>{{ p.ex }}</td><td>{{ p.q }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll(".quiz-item").forEach(function (item) {
+  var ans = parseInt(item.dataset.answer, 10);
+  var exp = item.querySelector(".quiz-exp");
+  item.querySelectorAll(".quiz-opt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var i = parseInt(btn.dataset.i, 10);
+      item.querySelectorAll(".quiz-opt").forEach(function (b) {
+        b.classList.remove("correct", "wrong");
+        b.disabled = true;
+      });
+      btn.classList.add(i === ans ? "correct" : "wrong");
+      if (i !== ans) item.querySelector('.quiz-opt[data-i="' + ans + '"]').classList.add("correct");
+      exp.hidden = false;
+    });
+  });
+});
+</script>
+{% endblock %}

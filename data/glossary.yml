@@ -1,0 +1,48 @@
+- { t: "Abstract data type", d: "A type defined by the operations it supports and their behaviour, independent of any representation.", m: 2 }
+- { t: "Adjacency list", d: "A graph representation storing, for each vertex, a list of its neighbours.", m: 5 }
+- { t: "Adjacency matrix", d: "A |V| x |V| table holding a 1 or a weight where an edge exists.", m: 5 }
+- { t: "Algorithm", d: "A finite sequence of unambiguous steps that terminates and produces the specified output for every admissible input.", m: 3 }
+- { t: "Amortised cost", d: "The total cost of a sequence of operations divided by their number.", m: 3 }
+- { t: "AVL tree", d: "A binary search tree in which the heights of the two subtrees of every node differ by at most one.", m: 4 }
+- { t: "Back edge", d: "A DFS edge leading to a vertex that is still open; its presence proves a cycle exists.", m: 5 }
+- { t: "Balance factor", d: "For a node, height(left subtree) - height(right subtree); -1, 0 or 1 in an AVL tree.", m: 4 }
+- { t: "BFS", d: "Breadth-first search: explores by increasing distance from the source using a queue.", m: 5 }
+- { t: "Big-O", d: "An asymptotic upper bound: f(n) in O(g(n)) if f(n) <= c*g(n) for all n >= n0.", m: 3 }
+- { t: "Binary search tree", d: "A binary tree where all keys in a node's left subtree are smaller and all in the right subtree larger.", m: 4 }
+- { t: "Bridge", d: "An edge whose removal disconnects the graph.", m: 5 }
+- { t: "Call by value", d: "Passing an argument by copying its value into the formal parameter; the only mechanism in C.", m: 2 }
+- { t: "Chaining", d: "Collision resolution that keeps a linked list of all keys hashing to the same slot.", m: 4 }
+- { t: "Circular queue", d: "A queue in an array whose indices wrap around modulo the capacity.", m: 3 }
+- { t: "Complete binary tree", d: "A binary tree with every level full except possibly the last, which is filled left to right.", m: 4 }
+- { t: "Complexity of a problem", d: "The running time of the best possible algorithm for the problem; a lower bound.", m: 3 }
+- { t: "Cut", d: "A partition of a graph's vertices into two non-empty sets.", m: 5 }
+- { t: "DAG", d: "A directed acyclic graph.", m: 5 }
+- { t: "Deque", d: "A double-ended queue supporting insertion and deletion at both ends.", m: 3 }
+- { t: "DFS", d: "Depth-first search: explores as far as possible before backtracking, using a stack or recursion.", m: 5 }
+- { t: "Dictionary", d: "An abstract data type storing key-value pairs with get, put and remove.", m: 4 }
+- { t: "Direct addressing", d: "Storing the entry for key k at index k; O(1) operations but O(U) space.", m: 4 }
+- { t: "Dynamic array", d: "An array allocated on the heap and resized with realloc, typically by doubling.", m: 1 }
+- { t: "Dangling pointer", d: "A pointer to storage that has been freed or whose lifetime has ended.", m: 2 }
+- { t: "Hash function", d: "A function mapping a key to an index in [0, m-1] for a table of size m.", m: 4 }
+- { t: "Heap", d: "A complete binary tree in which every node's key is at least (max-heap) or at most (min-heap) its children's.", m: 4 }
+- { t: "Heapify", d: "Restoring the heap property in a subtree whose children are already heaps, by sifting down.", m: 4 }
+- { t: "In-order traversal", d: "Left subtree, node, right subtree; lists a BST's keys in sorted order.", m: 4 }
+- { t: "Leaf", d: "A node with no children.", m: 4 }
+- { t: "Linear probing", d: "Open addressing that probes consecutive slots on collision.", m: 4 }
+- { t: "Linked list", d: "A sequence of nodes, each holding a value and a pointer to the next.", m: 3 }
+- { t: "Load factor", d: "The ratio alpha = n/m of stored entries to table slots.", m: 4 }
+- { t: "Loop invariant", d: "A property true before and after every iteration of a loop, used to prove correctness.", m: 3 }
+- { t: "MST", d: "A spanning tree of minimum total edge weight.", m: 5 }
+- { t: "Open addressing", d: "Collision resolution that stores all entries in the table and probes for a free slot.", m: 4 }
+- { t: "Perfect hashing", d: "A two-level scheme giving O(1) worst-case lookup for a static key set.", m: 4 }
+- { t: "Pointer", d: "A variable whose value is the address of another object.", m: 2 }
+- { t: "Priority queue", d: "A container whose extract operation removes the highest-priority element.", m: 3 }
+- { t: "Recursion", d: "A function calling itself on a smaller instance, with a base case that stops the descent.", m: 2 }
+- { t: "Relaxation", d: "Lowering a tentative distance when a shorter route is found: if dist[u]+w < dist[v] then update.", m: 5 }
+- { t: "Spanning tree", d: "A subgraph that is a tree and contains every vertex of the graph.", m: 5 }
+- { t: "Stack", d: "A last-in, first-out container with push, pop, peek and isEmpty.", m: 3 }
+- { t: "Strongly connected component", d: "A maximal set of vertices in a directed graph where each reaches every other.", m: 5 }
+- { t: "Theta", d: "A tight bound: f(n) in Theta(g(n)) if f is both O(g) and Omega(g).", m: 3 }
+- { t: "Topological order", d: "A linear order of a DAG's vertices in which every edge points forward.", m: 5 }
+- { t: "Tombstone", d: "A DELETED marker in open addressing, so that probe chains are not broken by deletion.", m: 4 }
+- { t: "Union-Find", d: "A structure maintaining disjoint sets with find and union, near-constant amortised.", m: 5 }

@@ -1,0 +1,58 @@
+- number: 1
+  title: Programming Fundamentals in C
+  short: Programming Fundamentals
+  blurb: >
+    Where a program starts: values, types, operators, expressions, control flow and arrays.
+    The module ends with the two searches that motivate everything after it.
+  objectives:
+    - State precisely what a problem specification is, and what makes an algorithm correct.
+    - Declare and use variables, constants and the fundamental data types, with their sizes in memory.
+    - Read and write formatted input and output, and predict the exact output of a program.
+    - Evaluate an expression using C's precedence and associativity rules, and explain why an expression is not a statement.
+    - Distinguish compile-time, run-time and logical errors, and name the construct that caused each.
+    - Write conditionals and the three loops, and state a loop invariant for each loop you write.
+    - Explain how a one- and two-dimensional array is laid out in memory, and why indexing is pointer arithmetic.
+    - Insert into and delete from an array, and give the cost of each operation.
+    - Build a dynamic array with realloc and explain why doubling gives amortised constant-time append.
+    - Compare linear and binary search, including the precondition that binary search needs.
+  sources:
+    - Balagurusamy, Data Structures Using C, ch. 1 (pp. 2-27), ch. 2 (pp. 28-63), ch. 4 (pp. 83-111)
+    - Course file lec-01-why-ds, slides 2-12 (problems, algorithms, search) and 42 (recursive binary search)
+    - Brown, Programming Beyond Practices, ch. 4 (a rigorous approach to problem solving)
+    - No lecture deck covers this module; it is written from the reference book, as noted on each topic.
+
+- number: 2
+  title: Structures, Functions, Pointers and Recursion
+  short: Structures and Pointers
+  blurb: >
+    The machinery that makes data structures possible: functions and parameter passing, structures and
+    unions, addresses and pointers, dynamic memory, and recursion with its call stack.
+  objectives: []
+  sources: []
+
+- number: 3
+  title: Algorithms, Complexity, Stacks and Queues
+  short: Algorithms, Stacks and Queues
+  blurb: >
+    How to measure an algorithm, then the two foundational containers: the stack and the queue,
+    with their array and linked implementations and the amortised analysis of growth.
+  objectives: []
+  sources: []
+
+- number: 4
+  title: Dictionaries, Trees, Search Trees and Heaps
+  short: Dictionaries, Trees and Heaps
+  blurb: >
+    Storing key-value pairs well: hashing, then trees, binary search trees, AVL rebalancing and heaps.
+    Reconstructed from the course files, which is what replaced the incorrect Module 4 in the syllabus.
+  objectives: []
+  sources: []
+
+- number: 5
+  title: Graphs, Searching, Sorting and Hashing
+  short: Graphs, Sorting and Hashing
+  blurb: >
+    Graphs and their traversals, minimum spanning trees and shortest paths; then the classical sorting
+    algorithms with their lower bound, and the complete treatment of hashing.
+  objectives: []
+  sources: []

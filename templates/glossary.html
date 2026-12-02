@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Glossary{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{{ root }}index.html">Home</a><span>/</span><span>Glossary</span></nav>
+<header class="page-head">
+  <p class="eyebrow">Reference</p>
+  <h1>Glossary</h1>
+  <p class="lede">{{ glossary|length }} terms, each defined once and used consistently across the notes.</p>
+</header>
+<input id="gloss-filter" class="gloss-filter" type="search" placeholder="Filter terms…" aria-label="Filter glossary">
+<dl class="glossary">
+  {% for g in glossary %}
+  <div class="gloss-item" data-term="{{ g.t|lower }} {{ g.d|lower }}">
+    <dt>{{ g.t }} <span class="gloss-mod">Module {{ g.m }}</span></dt>
+    <dd>{{ g.d }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endblock %}
+{% block scripts %}
+<script>
+var f = document.getElementById("gloss-filter");
+f.addEventListener("input", function () {
+  var q = f.value.toLowerCase();
+  document.querySelectorAll(".gloss-item").forEach(function (it) {
+    it.hidden = q.length > 1 && it.dataset.term.indexOf(q) === -1;
+  });
+});
+</script>
+{% endblock %}

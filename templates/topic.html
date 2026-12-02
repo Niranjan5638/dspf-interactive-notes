@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.order }} {{ topic.title }}{% endblock %}
+{% block desc %}{{ topic.summary }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ root }}index.html">Home</a><span>/</span>
+  <a href="{{ root }}modules/module-{{ module.number }}.html">Module {{ module.number }}</a><span>/</span>
+  <span>{{ topic.order }}</span>
+</nav>
+
+<article class="topic" data-slug="{{ topic.slug }}">
+  <header class="page-head">
+    <p class="eyebrow">Module {{ module.number }} · Topic {{ topic.order }}</p>
+    <h1>{{ topic.title }}</h1>
+    <p class="lede">{{ topic.summary }}</p>
+    <p class="topic-meta">
+      <span>{{ topic.words }} words</span>
+      {% if topic.sources %}<span>Sources: {{ topic.sources|join('; ') }}</span>{% endif %}
+    </p>
+  </header>
+
+  <div class="topic-layout">
+    <div class="topic-body">
+      {{ body|safe }}
+
+      <div class="study-bar">
+        <button class="btn btn-primary" type="button" id="mark-studied" data-slug="{{ topic.slug }}"
+                data-title="{{ topic.title }}" data-url="{{ topic.url }}">Mark as studied</button>
+        <span id="mark-state" class="muted"></span>
+      </div>
+
+      <nav class="pager" aria-label="Topic navigation">
+        {% if topic.prev %}<a class="pager-prev" href="{{ root }}{{ topic.prev.url }}">
+          <span>Previous</span><strong>{{ topic.prev.order }} {{ topic.prev.title }}</strong></a>{% else %}<span></span>{% endif %}
+        {% if topic.next %}<a class="pager-next" href="{{ root }}{{ topic.next.url }}">
+          <span>Next</span><strong>{{ topic.next.order }} {{ topic.next.title }}</strong></a>{% else %}<span></span>{% endif %}
+      </nav>
+    </div>
+
+    {% if headings %}
+    <aside class="topic-toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        {% for id, text in headings %}<li><a href="#{{ id }}">{{ text }}</a></li>{% endfor %}
+      </ul>
+    </aside>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,123 @@
+short:
+  - q: "Define an algorithm and state its five properties."
+    a: "A finite sequence of unambiguous steps that terminates and meets the specification. Properties: finiteness, definiteness, input, output, effectiveness."
+  - q: "Differentiate between a structure and a union."
+    a: "Structure members have separate storage; the size is at least the sum of the members. Union members share one storage area; the size is that of the largest member."
+  - q: "What is a dangling pointer?"
+    a: "A pointer to storage that has been freed or whose lifetime has ended. Using it is undefined behaviour."
+  - q: "Why must the length of an array be passed to a function?"
+    a: "An array parameter decays to a pointer, so sizeof inside the function gives the pointer size, not the array size."
+  - q: "State the axioms of a stack."
+    a: "isEmpty(new()); !isEmpty(push(s,e)); pop(push(s,e)) == s; peek(push(s,e)) == e."
+  - q: "Why does a circular queue need a count field or one wasted slot?"
+    a: "Because head == tail is true both when the queue is empty and when it is full."
+  - q: "Define the load factor of a hash table and give a good value."
+    a: "alpha = n/m. Keep it near or below 1 for chaining, below about 0.7 for open addressing."
+  - q: "What is the balance factor of an AVL node?"
+    a: "height(left) - height(right); it must be -1, 0 or 1 for every node."
+  - q: "Why is a heap stored in an array?"
+    a: "It is a complete binary tree, so level order has no gaps; parent and child indices are computed arithmetically."
+  - q: "Differentiate between a tree and a graph."
+    a: "A tree is a connected acyclic graph with exactly n-1 edges; a graph may have cycles and several components."
+  - q: "What does BFS use instead of a stack, and why?"
+    a: "A queue, so that vertices are processed in order of distance from the source."
+  - q: "State the cut property."
+    a: "For any cut, the minimum-weight edge crossing it belongs to some minimum spanning tree."
+  - q: "Why does Dijkstra fail on negative edge weights?"
+    a: "It settles a vertex permanently on the assumption that no later route can be shorter; a negative edge can make one shorter."
+  - q: "Give the lower bound for comparison sorting and its proof idea."
+    a: "Omega(n log n). The decision tree needs at least n! leaves, so its height is at least log2(n!) = Theta(n log n)."
+
+long:
+  - q: "Explain the memory layout of a C program and use it to explain why returning a pointer to a local variable is a bug."
+    a: "Text, data, BSS, heap and stack. A local lives in the stack frame, which is destroyed on return, so the pointer refers to storage that no longer belongs to the variable."
+  - q: "Write C functions to insert into and delete from an array, and analyse the cost of each."
+    a: "Insertion shifts elements right from the end down to the position: O(n-p). Deletion shifts left from the hole: O(n-p). Both need boundary checks on position and capacity."
+  - q: "Explain why doubling a stack's capacity gives amortised O(1) push while adding a constant does not."
+    a: "With doubling, the copy costs are 1+2+4+...+n/2 < n, a geometric series, so n pushes cost O(n). With constant growth there are n/c expansions whose total is about n^2/(2c)."
+  - q: "Compare arrays and linked lists on access, insertion, deletion, memory and cache behaviour."
+    a: "Array: O(1) access, O(n) insert/delete in the middle, contiguous and cache friendly, one allocation. List: O(n) access, O(1) insert/delete at a known position, extra pointer per node, poor locality."
+  - q: "Explain collision resolution by separate chaining and derive the expected cost of an unsuccessful search."
+    a: "Each slot holds a list. Under simple uniform hashing the expected list length is alpha = n/m, so an unsuccessful search scans alpha entries: Theta(1+alpha)."
+  - q: "Explain deletion in a binary search tree with all three cases."
+    a: "Leaf: remove. One child: splice, connecting the parent to the child. Two children: copy the successor's key into the node, then delete the successor, which has no left child."
+  - q: "Show that building a heap bottom-up takes O(n) time."
+    a: "A node at height h sifts at most h levels, and there are at most n/2^(h+1) such nodes. The sum of h/2^h converges to 2, so the total is O(n)."
+  - q: "Explain BFS, prove that it finds shortest paths in an unweighted graph, and give its complexity."
+    a: "Level order via a queue. Level theorem: for every edge (u,v), level[v] <= level[u]+1, so each vertex is assigned its true distance by induction. O(V+E) with adjacency lists."
+  - q: "Explain Kosaraju's algorithm and why it finds strongly connected components."
+    a: "DFS on G pushing on departure; DFS on the reversed graph in that order. The last vertex to finish lies in a source component, whose reverse-reachable set is exactly that component."
+  - q: "Compare Kruskal's and Prim's algorithms, including complexity and the graphs each suits."
+    a: "Kruskal sorts edges and uses union-find: O(E log E), better for sparse graphs. Prim grows one tree with a priority queue: O(E log V), or O(V^2) with an array scan, better for dense graphs."
+  - q: "Trace Dijkstra's algorithm on a given weighted graph and prove that a settled vertex has its final distance."
+    a: "Extract the minimum unsettled vertex, settle it, relax its edges. Proof: any other route must leave the settled set through an unsettled vertex of at least that distance, and non-negative weights cannot reduce the total."
+  - q: "Prove that any comparison sort requires Omega(n log n) comparisons."
+    a: "Model it as a decision tree with at least n! leaves; a binary tree with L leaves has height at least log2 L; log2(n!) = Theta(n log n) by Stirling's approximation."
+  - q: "Explain merge sort, give its recurrence and solve it."
+    a: "Split, sort halves, merge in linear time. T(n) = 2T(n/2) + O(n), solved by the master theorem to O(n log n). Stable, but needs O(n) auxiliary space."
+  - q: "Explain quick sort, its partitioning scheme, and when it degrades to O(n^2)."
+    a: "Choose a pivot, partition smaller/larger, recurse. Degrades when the pivot is always extreme, for example the first element on sorted input; a random pivot makes the expected cost O(n log n)."
+
+programming:
+  - q: "Read n integers into a dynamically allocated array, sort them, and print the median."
+    a: "malloc n ints, read with scanf, sort with qsort or insertion sort, print a[n/2] (or the mean of the two middle values for even n), then free."
+  - q: "Implement a stack with push, pop, peek and isEmpty using an array, with overflow and underflow."
+    a: "Keep items[] and top = -1. push checks top < cap-1 then items[++top]=v. pop checks top >= 0 then returns items[top--]."
+  - q: "Implement a singly linked list with insert-at-front, search, delete-by-key and a full free."
+    a: "Nodes with key and next. Insert allocates and links. Delete uses a pointer to the link field so the head needs no special case. Free walks the list."
+  - q: "Write a function that counts the leaves and the height of a binary tree."
+    a: "Recursive: leaves(t) = 0 if t null; 1 if both children null; else leaves(left)+leaves(right). height(t) = -1 if null, else 1+max(height(left),height(right))."
+  - q: "Implement a hash table with chaining supporting insert, search and delete."
+    a: "Array of list heads; hash the key, scan the bucket for a duplicate, otherwise insert at the head. Delete unlinks and frees."
+  - q: "Implement BFS on an adjacency-list graph and print the level of every vertex."
+    a: "Queue of vertices, seen[] and level[] arrays; enqueue the source at level 0 and mark on enqueue, not on dequeue."
+  - q: "Implement Dijkstra's algorithm for a graph given as an adjacency matrix and print the path to each vertex."
+    a: "dist[], prev[], done[]; repeat V times: pick the unsettled minimum, settle it, relax its row. Reconstruct paths by following prev[]."
+
+dryrun:
+  - q: "Trace linear search for 7 in {3, 9, 7, 1}, giving every comparison."
+    a: "Compare 3 (no), 9 (no), 7 (yes) — three comparisons, returns index 2."
+  - q: "Trace binary search for 23 in {2, 5, 8, 12, 16, 23, 38, 56, 72, 91}."
+    a: "low=0 high=10 mid=5 (23) — found at index 5, one comparison."
+  - q: "Show the array after each pass of bubble sort on {5, 1, 4, 2, 8}."
+    a: "Pass 1: 1 4 2 5 8. Pass 2: 1 2 4 5 8. Pass 3: no swaps, stop."
+  - q: "Insert 45, 20, 60, 10, 30 into an empty BST and give the inorder traversal."
+    a: "45 root; 20 left; 60 right; 10 left of 20; 30 right of 20. Inorder: 10 20 30 45 60."
+  - q: "Insert 30, 20, 10 into an empty AVL tree, showing each rotation."
+    a: "After 10 the balance of 30 is 2 (LL), so rotate right at 30: 20 becomes the root with children 10 and 30."
+  - q: "Run BFS from A on a graph with edges A-B, A-C, B-D, C-D, D-E and give the visit order and levels."
+    a: "A(0), B(1), C(1), D(2), E(3)."
+
+mcq:
+  - { q: "The worst-case time for searching in a binary search tree of height h is:", o: ["O(1)", "O(log h)", "O(h)", "O(h log h)"], a: 2, e: "Every step moves one level down, so the cost is the height." }
+  - { q: "A stack is also called a:", o: ["FIFO list", "LIFO list", "Priority list", "Circular list"], a: 1, e: "Last in, first out." }
+  - { q: "Which structure gives O(1) access to the i-th element?", o: ["Linked list", "Array", "Binary tree", "Stack"], a: 1, e: "The address is computed arithmetically." }
+  - { q: "Building a heap bottom-up from n elements costs:", o: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], a: 0, e: "The geometric series of sift costs sums to O(n)." }
+  - { q: "With separate chaining and load factor alpha, the expected cost of an unsuccessful search is:", o: ["O(1)", "O(alpha)", "O(log n)", "O(n^2)"], a: 1, e: "The whole bucket list is scanned; its expected length is alpha." }
+  - { q: "In an AVL tree the balance factor of every node is:", o: ["0", "-1, 0 or 1", "any value", "-2 to 2"], a: 1, e: "That is the defining condition." }
+  - { q: "Which traversal of a BST prints the keys in ascending order?", o: ["Preorder", "Inorder", "Postorder", "Level order"], a: 1, e: "Left, node, right follows the ordering condition." }
+  - { q: "Dijkstra's algorithm is incorrect when the graph has:", o: ["Cycles", "Negative edge weights", "More edges than vertices", "Disconnected components"], a: 1, e: "Settled distances may later be improved through a negative edge." }
+  - { q: "Kruskal's algorithm is based on which structure?", o: ["Heap", "Union-Find", "Stack", "Queue"], a: 1, e: "It needs to test whether two vertices are already connected." }
+  - { q: "BFS on an adjacency-list graph runs in:", o: ["O(V)", "O(E)", "O(V+E)", "O(V*E)"], a: 2, e: "Each vertex is enqueued once and each edge examined once per endpoint." }
+  - { q: "Deleting a node from an open-addressed hash table requires:", o: ["Setting the slot to empty", "A tombstone marker", "Rehashing the whole table", "Nothing special"], a: 1, e: "Emptying the slot would break later probe chains." }
+  - { q: "The lower bound for comparison sorting is:", o: ["Omega(n)", "Omega(n log n)", "Omega(n^2)", "Omega(log n)"], a: 1, e: "From the decision tree with n! leaves." }
+  - { q: "Which sort is stable and needs O(n) extra space?", o: ["Quick sort", "Heap sort", "Merge sort", "Selection sort"], a: 2, e: "The merge buffer is O(n) and the merge preserves order." }
+  - { q: "A complete binary tree with n nodes has height:", o: ["n", "n/2", "floor(log2 n)", "2^n"], a: 2, e: "Every level except the last is full." }
+  - { q: "In a max-heap, the second largest element is:", o: ["the left child of the root", "one of the root's children", "at the last index", "not determined"], a: 1, e: "It must be a child of the root, but either one." }
+  - { q: "Two stacks in one array overflow when:", o: ["top1 == top2", "top1 + 1 == top2", "top1 == n-1", "top2 == 0"], a: 1, e: "They are full only when their tops are adjacent." }
+  - { q: "The expected height of a randomly built BST is:", o: ["O(1)", "O(log n)", "O(sqrt n)", "O(n)"], a: 1, e: "The internal path length is O(n log n), so the depth is O(log n)." }
+  - { q: "Which graph representation uses O(V^2) space?", o: ["Edge list", "Adjacency list", "Adjacency matrix", "All of them"], a: 2, e: "It stores a cell for every pair of vertices." }
+  - { q: "A topological order exists if and only if the graph is:", o: ["connected", "a DAG", "bipartite", "complete"], a: 1, e: "A cycle would require a vertex to precede itself." }
+  - { q: "In C, `int a[5]; int *p = a;` then `*(p+2)` is the same as:", o: ["a[0]", "a[1]", "a[2]", "a[3]"], a: 2, e: "Pointer arithmetic moves in units of the element type, starting at index 0." }
+
+past:
+  - { ex: "Midsem 2023", q: "Compare a BST and a heap for the same set of keys." }
+  - { ex: "Midsem 2024", q: "Find the diameter of a given tree." }
+  - { ex: "Midsem 2025", q: "Implement a doubly linked list using a single pointer value per node." }
+  - { ex: "Midterm 2023", q: "Merge two heaps; compare BST and heap." }
+  - { ex: "Quiz 2023", q: "Merge k sorted linked lists; invert a binary tree; compute the probability of a hash collision." }
+  - { ex: "Quiz 2024", q: "Reverse a linked list using three pointers; expected number of collisions; identities for Big-O." }
+  - { ex: "Quiz 2025", q: "Compute the nth Fibonacci number in O(log n) arithmetic operations; swap the contents of a stack and a queue." }
+  - { ex: "Endsem 2023", q: "Given two stacks as black boxes, implement a queue." }
+  - { ex: "Final 2023", q: "Classify the edges of a BFS." }
+  - { ex: "Final 2024", q: "SCCs of the reversed graph; topological sort via arrival times." }
