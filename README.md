@@ -68,5 +68,8 @@ HTML, one stylesheet and one script, so it deploys anywhere static files are ser
 
 ## Status
 
-Module 1 is complete (15 topics, 15 compiled programs). Modules 2-5 have their structure fixed and
-their notes in progress. See `DEVELOPMENT_PROGRESS.md`.
+Complete: 110 topics across five modules, 43 compiled and executed C programs, five interactive
+visualisers, a browser C playground, an examination centre with 61 questions, a glossary of 48 terms
+and a complexity explorer. `docs/` holds the built site, which is what GitHub Pages serves.
+
+See `DEVELOPMENT_PROGRESS.md` for the verification log and the deployment blocker.
